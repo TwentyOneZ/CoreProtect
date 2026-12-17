@@ -36,7 +36,13 @@ import net.coreprotect.utility.Util;
 
 public class RollbackComplete {
 
+    // Fork: suppress all rollback/restore/preview completion output (chat summary and dialog UI).
+    private static final boolean SUPPRESS_OUTPUT = true;
+
     public static void output(CommandSender user, Location location, List<String> checkUsers, List<Object> restrictList, Map<Object, Boolean> excludeList, List<String> excludeUserList, List<Integer> actionList, String timeString, Integer chunkCount, Double seconds, Integer itemCount, Integer blockCount, Integer entityCount, int rollbackType, Integer[] radius, boolean verbose, boolean restrictWorld, int preview) {
+        if (SUPPRESS_OUTPUT) {
+            return;
+        }
         try {
             if (preview == 2) {
                 if (user instanceof Player && UiDeliveryMode.resolve(user, false) == UiDeliveryMode.DIALOG) {
